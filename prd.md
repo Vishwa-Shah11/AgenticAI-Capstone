@@ -48,8 +48,9 @@ An independent traveler planning a short leisure trip who wants a useful startin
 - Audit history: none. Roles: one (the traveler). Multi-tenancy: none.
 
 ## 9. The model
-- Provider: GitHub Models for the initial implementation, behind `LLMClient` so it can be replaced.
-- Model name: configured by `MODEL`.
+- Provider: OpenRouter, behind `LLMClient` so it can be replaced.
+- Model name: OpenRouter model slug configured by `MODEL` in the local `.env` file.
+- Credential: `OPENROUTER_API_KEY` loaded server-side from `.env`; it is never sent to the browser or logs.
 - System prompt: `backend/app/prompts/system.md`.
 - Output: JSON validated by Pydantic; one retry for malformed output.
 - Maximum output: 1,800 tokens per call; maximum three generate requests per browser session.

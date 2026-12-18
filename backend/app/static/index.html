@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RoamReady</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <main>
+      <h1>RoamReady</h1>
+      <p class="subtitle">Generate a draft travel itinerary</p>
+
+      <form id="trip-form">
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <input type="text" id="destination" name="destination" required />
+        </div>
+
+        <div class="form-group">
+          <label for="start-date">Start Date</label>
+          <input type="date" id="start-date" name="start_date" required />
+        </div>
+
+        <div class="form-group">
+          <label for="end-date">End Date</label>
+          <input type="date" id="end-date" name="end_date" required />
+        </div>
+
+        <div class="form-group">
+          <label for="interests">Interests (comma-separated)</label>
+          <input type="text" id="interests" name="interests" required />
+        </div>
+
+        <button type="submit" id="generate-btn">Generate Itinerary</button>
+      </form>
+
+      <div id="loading" class="hidden">
+        <p>Generating your itinerary...</p>
+      </div>
+
+      <div id="error" class="error hidden" role="alert"></div>
+
+      <div id="output" class="hidden">
+        <div class="model-label">Model-generated draft</div>
+        <div class="verify-notice">
+          <strong>Verify current details:</strong> Opening hours, routes, accessibility, and availability may have changed.
+        </div>
+        <div id="itinerary-content"></div>
+      </div>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+

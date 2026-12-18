@@ -11,7 +11,8 @@ tool_name = data.get("tool_name", "")
 tool_input = data.get("tool_input", {})
 command = " ".join(str(v) for v in tool_input.values())
 
-if "terminal" in tool_name.lower() and DELETE_WORDS.search(command):
+if ("terminal" in tool_name.lower() or "powershell" in tool_name.lower()) and DELETE_WORDS.search(command):
+
     print(json.dumps({"hookSpecificOutput": {
         "hookEventName": "PreToolUse",
         "permissionDecision": "deny",
