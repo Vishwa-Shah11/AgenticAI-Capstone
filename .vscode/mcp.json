@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "roamready-fetch": {
+      "command": "uvx",
+      "args": ["mcp-server-fetch"]
+    }
+  }
+}
